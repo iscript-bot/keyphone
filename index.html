@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F1013" />
+  <title>Keyphone — par Iscript-Bot</title>
+  <meta name="description" content="Keyphone par Iscript-Bot : libère automatiquement l'espace de ton téléphone sans jamais rien effacer. 15 Go offerts pendant 30 jours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <style>
+    /* =========================================================================
+       KEYPHONE OFFICIAL DOWNLOAD PAGE — 100% MONOCHROME BLACK & WHITE SOFT
+       Flat Gmail / X architecture • Zero color • Zero rounded pill boxes
+       ========================================================================= */
+    :root {
+      --bg: #0F1013;
+      --surface-hover: #17191E;
+      --divider: #22252C;
+      --ink: #FFFFFF;
+      --ink-soft: #D4D7DD;
+      --muted: #8B919E;
+      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Centered flat stream column (X / Gmail style with subtle vertical hairlines on desktop) */
+    .stream {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--divider);
+      border-right: 1px solid var(--divider);
+    }
+
+    /* Sticky Flat Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 58px;
+      padding: 0 22px;
+      background-color: rgba(15, 16, 19, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-label {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--ink);
+    }
+
+    .version-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    /* Flat Hero Section */
+    .hero {
+      padding: 36px 22px 30px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    .hero-specs {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      padding-top: 14px;
+      padding-bottom: 24px;
+      border-top: 1px solid var(--divider);
+    }
+
+    /* Primary Flat Rectangular Action Button (Zero pill/round corners) */
+    .dl-primary {
+      width: 100%;
+      height: 50px;
+      background-color: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: opacity 0.14s ease;
+    }
+
+    .dl-primary:hover {
+      opacity: 0.90;
+    }
+
+    .dl-primary:active {
+      opacity: 0.80;
+    }
+
+    .dl-meta {
+      margin-top: 11px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Flat Section Headers (Gmail / X uppercase muted kickers) */
+    .section-title {
+      padding: 18px 22px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Flat Menu Rows (Gmail / X list architecture) */
+    .menu-list {
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 22px;
+      text-decoration: none;
+      color: var(--ink);
+      border-top: 1px solid var(--divider);
+      transition: background-color 0.14s ease;
+    }
+
+    .menu-row:first-child {
+      border-top: none;
+    }
+
+    a.menu-row:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .row-index {
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      width: 24px;
+      flex-shrink: 0;
+    }
+
+    .row-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .row-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .row-arrow {
+      font-size: 16px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* Flat Desktop QR Row (Square crisp monochrome QR) */
+    .qr-section {
+      padding: 20px 22px 26px;
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .qr-frame {
+      width: 112px;
+      height: 112px;
+      background-color: #FFFFFF;
+      padding: 7px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .qr-frame canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-text h2 {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .qr-text p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Flat Minimalist Footer */
+    .footer {
+      margin-top: auto;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 580px) {
+      .stream {
+        border-left: none;
+        border-right: none;
+      }
+      .qr-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stream">
+
+    <!-- Top Flat Header -->
+    <header class="topbar">
+      <div class="brand-lockup">
+        <!-- Official Iscript-Bot Monochrome White SVG Logo (No circle) -->
+        <svg width="24" height="24" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <circle cx="50" cy="47" r="28" stroke="#FFFFFF" stroke-width="4.5" />
+          <polygon points="15,27 85,27 50,87" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="miter" />
+          <line x1="14" y1="56" x2="86" y2="56" stroke="#FFFFFF" stroke-width="4.5" />
+        </svg>
+        <span class="brand-label">Iscript-Bot</span>
+      </div>
+      <span id="versionBadge" class="version-text">v1.1 \// Android</span>
+    </header>
+
+    <!-- Flat Hero Section -->
+    <section class="hero">
+      <div class="hero-head">
+        <!-- Crisp Monochrome Keyphone Emblem -->
+        <svg width="52" height="52" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="96" height="96" rx="6" stroke="#22252C" stroke-width="3" fill="#14161B" />
+          <circle cx="50" cy="47" r="26" stroke="#FFFFFF" stroke-width="3" />
+          <polygon points="18,29 82,29 50,84" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="miter" />
+          <line x1="17" y1="56" x2="83" y2="56" stroke="#FFFFFF" stroke-width="3" />
+        </svg>
+        <div>
+          <h1 class="hero-title">Keyphone</h1>
+          <p class="hero-sub">Extension de mémoire privée \// Android</p>
+        </div>
+      </div>
+
+      <p class="hero-desc">
+        Fini le téléphone qui rame. Keyphone libère automatiquement ton espace sans jamais rien effacer et garde tes photos, vidéos et documents en sécurité à vie.
+      </p>
+
+      <div class="hero-specs">
+        15 Go offerts (30 jours) \// Clé privée KP1 \// Transfert Wi-Fi local 0 data
+      </div>
+
+      <a id="downloadBtn" class="dl-primary" href="#">
+        <span id="downloadBtnText">Télécharger Keyphone (Android)</span>
+      </a>
+      <p id="downloadMeta" class="dl-meta">Keyphone.apk \// ~65 Mo</p>
+    </section>
+
+    <!-- 2-Step Install Rows (Auto-hidden when switched to Play Store) -->
+    <div id="apkStepsBlock">
+      <div class="section-title">Installation</div>
+      <section class="menu-list">
+        <div class="menu-row">
+          <span class="row-index">01</span>
+          <div class="row-body">
+            <div class="row-title">Télécharger le fichier</div>
+            <div class="row-sub">Appuie sur le bouton ci-dessus puis ouvre Keyphone.apk depuis tes notifications.</div>
+          </div>
+        </div>
+        <div class="menu-row">
+          <span class="row-index">02</span>
+          <div class="row-body">
+            <div class="row-title">Installer sur Android</div>
+            <div class="row-sub">Si Android demande, active « Autoriser cette source » puis appuie sur Installer.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Flat Menu Rows (Gmail / X style) -->
+    <div class="section-title">Liens directs</div>
+    <nav class="menu-list">
+      <a id="directMenuRow" class="menu-row" href="#">
+        <span class="row-index">↓</span>
+        <div class="row-body">
+          <div id="directRowTitle" class="row-title">Téléchargement direct</div>
+          <div id="directRowSub" class="row-sub">Dernière version officielle • Keyphone.apk</div>
+        </div>
+        <span class="row-arrow">›</span>
+      </a>
+      <a class="menu-row" href="mailto:iscriptbot.support@gmail.com">
+        <span class="row-index">@</span>
+        <div class="row-body">
+          <div class="row-title">Support officiel</div>
+          <div class="row-sub">iscriptbot.support@gmail.com</div>
+        </div>
+        <span class="row-arrow">›</span>
+      </a>
+    </nav>
+
+    <!-- Flat Desktop QR Code Row -->
+    <div class="section-title">Sur ordinateur</div>
+    <section class="qr-section">
+      <div class="qr-frame">
+        <canvas id="pageQrCanvas" width="192" height="192"></canvas>
+      </div>
+      <div class="qr-text">
+        <h2>Scanner avec ton téléphone</h2>
+        <p>Ouvre l’appareil photo de ton smartphone Android et scanne ce QR Code pour lancer le téléchargement directement.</p>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="footer">
+      <span>Keyphone \// par Iscript-Bot</span>
+      <a href="mailto:iscriptbot.support@gmail.com">iscriptbot.support@gmail.com</a>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         CONFIGURATION UNIQUE — MODIFIE UNIQUEMENT CES LIGNES !
+         1) Aujourd'hui (APK sur GitHub Releases) :
+            Remplace "TON-PSEUDO-GITHUB" par ton vrai pseudo GitHub.
+         2) Demain (Google Play Store) :
+            Passe IS_PLAY_STORE à true et colle ton lien Play Store dans DOWNLOAD_URL.
+         ======================================================================= */
+      const CONFIG = {
+        VERSION_LABEL: 'v1.1 \\// Android',
+        IS_PLAY_STORE: false,
+        DOWNLOAD_URL: 'https://github.com/TON-PSEUDO-GITHUB/keyphone/releases/latest/download/Keyphone.apk',
+        FILE_META_APK: 'Keyphone.apk \\// ~65 Mo',
+        FILE_META_PLAY: 'Disponible officiellement sur Google Play Store'
+      };
+
+      const btn = document.getElementById('downloadBtn');
+      const btnText = document.getElementById('downloadBtnText');
+      const meta = document.getElementById('downloadMeta');
+      const versionBadge = document.getElementById('versionBadge');
+      const apkStepsBlock = document.getElementById('apkStepsBlock');
+      const directMenuRow = document.getElementById('directMenuRow');
+      const directRowTitle = document.getElementById('directRowTitle');
+      const directRowSub = document.getElementById('directRowSub');
+
+      versionBadge.textContent = CONFIG.VERSION_LABEL;
+      btn.href = CONFIG.DOWNLOAD_URL;
+      directMenuRow.href = CONFIG.DOWNLOAD_URL;
+
+      if (CONFIG.IS_PLAY_STORE) {
+        btnText.textContent = 'Installer sur Google Play';
+        meta.textContent = CONFIG.FILE_META_PLAY;
+        directRowTitle.textContent = 'Ouvrir sur Google Play';
+        directRowSub.textContent = 'Page officielle Keyphone';
+        btn.setAttribute('target', '_blank');
+        btn.setAttribute('rel', 'noopener noreferrer');
+        directMenuRow.setAttribute('target', '_blank');
+        directMenuRow.setAttribute('rel', 'noopener noreferrer');
+        apkStepsBlock.style.display = 'none';
+      } else {
+        btnText.textContent = 'Télécharger Keyphone (Android)';
+        meta.textContent = CONFIG.FILE_META_APK;
+        btn.setAttribute('download', 'Keyphone.apk');
+        directMenuRow.setAttribute('download', 'Keyphone.apk');
+      }
+
+      // Generate crisp monochrome Black & White QR code
+      const qrCanvas = document.getElementById('pageQrCanvas');
+      const qrCtx = qrCanvas.getContext('2d');
+      const targetForQr = window.location.protocol.startsWith('http')
+        ? window.location.href
+        : CONFIG.DOWNLOAD_URL;
+
+      try {
+        if (typeof window.qrcode === 'function') {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(targetForQr);
+          qr.make();
+          const count = qr.getModuleCount();
+          const size = qrCanvas.width;
+          const cell = size / count;
+          qrCtx.fillStyle = '#FFFFFF';
+          qrCtx.fillRect(0, 0, size, size);
+          qrCtx.fillStyle = '#0F1013';
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                qrCtx.fillRect(c * cell, r * cell, cell + 0.4, cell + 0.4);
+              }
+            }
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
