@@ -311,7 +311,7 @@
     <!-- Top Flat Header -->
     <header class="topbar">
       <div class="brand-lockup">
-        <!-- Official Iscript-Bot Monochrome White SVG Logo (No circle) -->
+        <!-- Official Iscript-Bot Monochrome White SVG Logo -->
         <svg width="24" height="24" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <circle cx="50" cy="47" r="28" stroke="#FFFFFF" stroke-width="4.5" />
           <polygon points="15,27 85,27 50,87" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="miter" />
@@ -319,7 +319,7 @@
         </svg>
         <span class="brand-label">Iscript-Bot</span>
       </div>
-      <span id="versionBadge" class="version-text">v1.1 \// Android</span>
+      <span id="versionBadge" class="version-text">v1.2 \// Android</span>
     </header>
 
     <!-- Flat Hero Section -->
@@ -349,7 +349,7 @@
       <a id="downloadBtn" class="dl-primary" href="#">
         <span id="downloadBtnText">Télécharger Keyphone (Android)</span>
       </a>
-      <p id="downloadMeta" class="dl-meta">Keyphone.apk \// ~65 Mo</p>
+      <p id="downloadMeta" class="dl-meta">Keyphone.apk \// ~69 Mo</p>
     </section>
 
     <!-- 2-Step Install Rows (Auto-hidden when switched to Play Store) -->
@@ -419,17 +419,19 @@
       'use strict';
 
       /* =======================================================================
-         CONFIGURATION UNIQUE — MODIFIE UNIQUEMENT CES LIGNES !
+         CONFIGURATION UNIQUE — PRÊTE POUR TON COMPTE GITHUB ACTUEL
          1) Aujourd'hui (APK sur GitHub Releases) :
-            Remplace "TON-PSEUDO-GITHUB" par ton vrai pseudo GitHub.
+            Pointe directement vers iscriptbot-maker/keyphone (v1.2).
+            (Si tu renommes ton compte GitHub en "iscript-bot", remplace juste
+            "iscriptbot-maker" par "iscript-bot" ci-dessous.)
          2) Demain (Google Play Store) :
             Passe IS_PLAY_STORE à true et colle ton lien Play Store dans DOWNLOAD_URL.
          ======================================================================= */
       const CONFIG = {
-        VERSION_LABEL: 'v1.1 \\// Android',
+        VERSION_LABEL: 'v1.2 \\// Android',
         IS_PLAY_STORE: false,
-        DOWNLOAD_URL: 'https://github.com/TON-PSEUDO-GITHUB/keyphone/releases/latest/download/Keyphone.apk',
-        FILE_META_APK: 'Keyphone.apk \\// ~65 Mo',
+        DOWNLOAD_URL: 'https://github.com/iscriptbot-maker/keyphone/releases/latest/download/Keyphone.apk',
+        FILE_META_APK: 'Keyphone.apk \\// ~69 Mo',
         FILE_META_PLAY: 'Disponible officiellement sur Google Play Store'
       };
 
